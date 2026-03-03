@@ -1,0 +1,122 @@
+.pg-txn-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pg-txn-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.pg-txn-header h1 {
+  margin: 0;
+}
+
+.pg-txn-score {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-end;
+}
+
+.pg-txn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pg-txn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1rem;
+}
+
+.pg-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1rem;
+  margin: 0.7rem 0 1rem;
+}
+
+.pg-detail-grid dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.pg-detail-grid dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+}
+
+.pg-explanation {
+  margin-top: 0.6rem;
+}
+
+.pg-explanation h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+}
+
+.pg-explanation p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(226, 232, 240, 0.95);
+}
+
+.pg-route-graph-placeholder {
+  margin-top: 0.4rem;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: radial-gradient(circle at center, #022c22 0, #020617 65%);
+  border-radius: 0.9rem;
+  border: 1px dashed rgba(148, 255, 197, 0.45);
+}
+
+.pg-route-node {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  min-width: 80px;
+  text-align: center;
+}
+
+.pg-route-node-origin {
+  border: 1px solid rgba(56, 189, 248, 0.8);
+}
+
+.pg-route-node-transit {
+  border: 1px dashed rgba(96, 165, 250, 0.8);
+}
+
+.pg-route-node-destination {
+  border: 1px solid rgba(74, 222, 128, 0.9);
+}
+
+.pg-action-row {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 960px) {
+  .pg-txn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pg-txn-header {
+    flex-direction: column;
+  }
+
+  .pg-txn-score {
+    align-items: flex-start;
+  }
+}
+

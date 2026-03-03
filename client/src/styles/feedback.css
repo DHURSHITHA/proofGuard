@@ -1,0 +1,33 @@
+.pg-feedback-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pg-feedback-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1rem;
+}
+
+.pg-metrics-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.pg-metrics-list li {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 960px) {
+  .pg-feedback-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

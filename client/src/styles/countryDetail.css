@@ -1,0 +1,53 @@
+.pg-country-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pg-country-header h1 {
+  margin: 0;
+}
+
+.pg-country-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1rem;
+}
+
+.pg-flow-chart-placeholder,
+.pg-trend-chart-placeholder {
+  margin-top: 0.6rem;
+  min-height: 180px;
+  border-radius: 0.9rem;
+  border: 1px dashed rgba(148, 255, 197, 0.4);
+  background: radial-gradient(circle at center, #022c22 0, #020617 65%);
+}
+
+.pg-trend-line {
+  margin: 2.5rem 1rem;
+  height: 80px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #0ea5e9);
+  opacity: 0.7;
+}
+
+.pg-anomaly-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pg-anomaly-title {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 960px) {
+  .pg-country-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

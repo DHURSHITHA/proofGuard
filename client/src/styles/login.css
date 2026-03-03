@@ -1,0 +1,157 @@
+.pg-login-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at top, #031b15 0, #020617 60%);
+}
+
+.pg-login-grid {
+  max-width: 1040px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.pg-login-brand {
+  padding: 1rem 0;
+}
+
+.pg-logo-large {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.pg-login-tagline {
+  margin-top: 0.7rem;
+  color: rgba(203, 213, 225, 0.9);
+  font-size: 0.96rem;
+}
+
+.pg-login-bullets {
+  margin-top: 1.2rem;
+  padding-left: 1.1rem;
+  color: rgba(148, 163, 184, 0.95);
+  font-size: 0.9rem;
+}
+
+.pg-login-bullets li {
+  margin-bottom: 0.4rem;
+}
+
+.pg-login-card {
+  position: relative;
+  padding: 1px;
+  border-radius: 1.4rem;
+  background: linear-gradient(
+    140deg,
+    rgba(16, 185, 129, 0.9),
+    rgba(56, 189, 248, 0.6),
+    rgba(15, 23, 42, 0.4)
+  );
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.pg-login-card-inner {
+  border-radius: 1.35rem;
+  background: radial-gradient(circle at top left, #020617 0, #020617 50%, #000 100%);
+  padding: 1.8rem 1.7rem 1.6rem;
+}
+
+.pg-login-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.4rem;
+}
+
+.pg-login-subtitle {
+  margin: 0 0 1.3rem;
+  font-size: 0.88rem;
+  color: rgba(148, 163, 184, 0.96);
+}
+
+.pg-login-form {
+  margin-top: 0.25rem;
+}
+
+.pg-login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.pg-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: rgba(209, 213, 219, 0.95);
+}
+
+.pg-checkbox input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(148, 255, 197, 0.7);
+  background: rgba(0, 0, 0, 0.7);
+  accent-color: #22c55e;
+}
+
+.pg-link-button {
+  border: none;
+  background: none;
+  color: rgba(125, 255, 202, 0.95);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pg-login-submit {
+  width: 100%;
+  margin-top: 0.6rem;
+  padding-block: 0.65rem;
+}
+
+.pg-login-disclaimer {
+  margin-top: 0.9rem;
+  font-size: 0.76rem;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+@media (max-width: 900px) {
+  .pg-login-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .pg-login-brand {
+    text-align: center;
+  }
+
+  .pg-login-bullets {
+    text-align: left;
+    display: inline-block;
+  }
+}
+
+@media (max-width: 640px) {
+  .pg-login-root {
+    padding-inline: 1rem;
+  }
+
+  .pg-login-card-inner {
+    padding-inline: 1.3rem;
+  }
+}
+

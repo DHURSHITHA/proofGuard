@@ -1,0 +1,22 @@
+.pg-reports-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pg-reports-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1rem;
+}
+
+.pg-report-form {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 960px) {
+  .pg-reports-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
