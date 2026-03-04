@@ -1,0 +1,172 @@
+.pg-trade-flow-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pg-trade-flow-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  grid-template-areas:
+    'map routes'
+    'map hotspots';
+  gap: 1rem;
+  align-items: start;
+}
+
+.pg-trade-flow-grid > * {
+  min-width: 0;
+}
+
+.pg-world-map-surface {
+  grid-area: map;
+  position: relative;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  overflow: hidden;
+  background: radial-gradient(circle at center, #01221d 0, #020617 65%);
+  aspect-ratio: 16 / 9;
+  min-height: 460px;
+  max-width: 100%;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.pg-trade-map {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.pg-trade-map .leaflet-control-zoom a {
+  background: rgba(2, 6, 23, 0.9);
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.8);
+}
+
+.pg-trade-map .leaflet-control-zoom a:hover {
+  background: rgba(8, 47, 36, 0.95);
+}
+
+.pg-trade-map .leaflet-control-attribution {
+  background: rgba(2, 6, 23, 0.68);
+  color: rgba(203, 213, 225, 0.9);
+}
+
+.pg-trade-map .leaflet-control-attribution a {
+  color: rgba(125, 211, 252, 0.95);
+}
+
+.pg-route-line {
+  stroke-dasharray: 10 6;
+  animation: pg-route-flow 1.2s linear infinite;
+}
+
+@keyframes pg-route-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.pg-hotspot-marker {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.65));
+}
+
+.pg-route-list-panel,
+.pg-hotspots-panel {
+  border-radius: 0.95rem;
+  border: 1px solid rgba(71, 85, 105, 0.8);
+  background: rgba(2, 6, 23, 0.74);
+  padding: 0.9rem;
+  overflow: hidden;
+}
+
+.pg-route-list-panel {
+  grid-area: routes;
+}
+
+.pg-hotspots-panel {
+  grid-area: hotspots;
+}
+
+.pg-route-list-panel h3,
+.pg-hotspots-panel h3 {
+  margin-top: 0;
+  margin-bottom: 0.7rem;
+  font-size: 0.93rem;
+}
+
+.pg-route-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.pg-route-list li {
+  border-radius: 0.7rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(71, 85, 105, 0.6);
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+}
+
+.pg-route-company {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pg-hotspot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pg-hotspot-chip {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #d1fae5;
+  background: rgba(6, 78, 59, 0.65);
+  font-size: 0.8rem;
+}
+
+.pg-hotspot-chip:hover {
+  background: rgba(6, 95, 70, 0.95);
+}
+
+@media (max-width: 1200px) {
+  .pg-trade-flow-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'map'
+      'routes'
+      'hotspots';
+  }
+
+  .pg-world-map-surface {
+    aspect-ratio: 16 / 10;
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pg-world-map-surface {
+    aspect-ratio: 4 / 3;
+    min-height: 300px;
+  }
+
+  .pg-route-list {
+    max-height: 220px;
+  }
+}

@@ -4,21 +4,15 @@ import MainShell from '../components/layout/MainShell';
 import api from '../utils/api';
 import '../styles/dashboard.css';
 
-function riskClass(score) {
-  if (score >= 70) return 'pg-risk-high';
-  if (score >= 40) return 'pg-risk-medium';
-  return 'pg-risk-low';
-}
-
 function DashboardPage() {
   const [summary, setSummary] = useState(null);
-  const [topHighRisk, setTopHighRisk] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
     let mounted = true;
+
     async function load() {
       setLoading(true);
       setError('');
@@ -28,7 +22,6 @@ function DashboardPage() {
         });
         if (!mounted) return;
         setSummary(res.data.summary);
-        setTopHighRisk(res.data.topHighRisk || []);
       } catch (err) {
         if (!mounted) return;
         setError(err?.response?.data?.message || 'Failed to load dashboard.');
@@ -36,11 +29,17 @@ function DashboardPage() {
         if (mounted) setLoading(false);
       }
     }
+
     load();
     return () => {
       mounted = false;
     };
   }, [search]);
+
+  const tradesToday = summary?.totalTradesToday || 0;
+  const tradesMonth = summary?.totalTradesMonth || 1;
+  const anomaliesToday = summary?.anomaliesToday || 0;
+  const highRiskToday = summary?.highRiskToday || 0;
 
   return (
     <MainShell onSearch={setSearch}>
@@ -50,111 +49,81 @@ function DashboardPage() {
         <section className="pg-summary-section">
           <div className="pg-summary-card">
             <div className="pg-summary-label">Total trades today</div>
-            <div className="pg-summary-value">{summary?.totalTradesToday ?? '—'}</div>
+            <div className="pg-summary-value">{summary?.totalTradesToday ?? '--'}</div>
             <div className="pg-summary-sub">
-              Month to date: {summary?.totalTradesMonth ?? '—'}
+              Month to date: {summary?.totalTradesMonth ?? '--'}
             </div>
           </div>
 
           <div className="pg-summary-card">
             <div className="pg-summary-label">Anomalies detected</div>
-            <div className="pg-summary-value">
-              {summary?.anomaliesToday ?? '—'}
-            </div>
+            <div className="pg-summary-value">{summary?.anomaliesToday ?? '--'}</div>
             <div className="pg-summary-sub">
-              High risk today: {summary?.highRiskToday ?? '—'}
-            </div>
-          </div>
-
-          <div className="pg-summary-card">
-            <div className="pg-summary-label">Risk distribution</div>
-            <div className="pg-risk-bars">
-              <span className="pg-risk-bar pg-risk-low">
-                Low {summary?.riskDistribution?.low ?? 0}%
-              </span>
-              <span className="pg-risk-bar pg-risk-medium">
-                Medium {summary?.riskDistribution?.medium ?? 0}%
-              </span>
-              <span className="pg-risk-bar pg-risk-high">
-                High {summary?.riskDistribution?.high ?? 0}%
-              </span>
+              High risk today: {summary?.highRiskToday ?? '--'}
             </div>
           </div>
         </section>
 
-        <section className="pg-main-grid">
-          <div className="pg-panel">
-            <div className="pg-panel-header">
-              <h2>Global trade flows</h2>
-              <span className="pg-panel-subtitle">
-                Click a country hotspot to investigate.
-              </span>
-            </div>
-            <div className="pg-map-placeholder">
-              <div className="pg-map-overlay">
-                <div className="pg-map-glow" />
-                <p>
-                  Interactive map placeholder.
-                  <br />
-                  Backend can later feed geoJSON data here.
-                </p>
-              </div>
-            </div>
+        <section className="pg-panel pg-overview-panel">
+          <div className="pg-panel-header">
+            <h2>Global trade analytics</h2>
+            <span className="pg-panel-subtitle">Live operational snapshot</span>
           </div>
 
-          <div className="pg-panel">
-            <div className="pg-panel-header">
-              <h2>High-risk transactions</h2>
-              <span className="pg-panel-subtitle">Model-ranked suspicious trades.</span>
+          {loading ? (
+            <div className="pg-panel-loading">
+              <div className="pg-spinner" />
             </div>
-            {loading ? (
-              <div className="pg-panel-loading">
-                <div className="pg-spinner" />
-              </div>
-            ) : (
-              <ul className="pg-transaction-list">
-                {topHighRisk.map((txn) => (
-                  <li key={txn._id} className="pg-transaction-row">
-                    <div className="pg-transaction-main">
-                      <div className="pg-transaction-title">
-                        <span className={`pg-risk-pill ${riskClass(txn.riskScore)}`}>
-                          {Math.round(txn.riskScore)}/100
-                        </span>
-                        <span>{txn.customerName}</span>
-                        <span className="pg-muted">•</span>
-                        <span>{txn.productCategory}</span>
-                      </div>
-                      <div className="pg-transaction-meta">
-                        <span>
-                          {txn.route?.origin} → {txn.route?.destination}
-                        </span>
-                        <span className="pg-muted">•</span>
-                        <span>{new Date(txn.date).toLocaleDateString()}</span>
-                      </div>
-                      <div className="pg-tag-row">
-                        {(txn.tags || []).map((tag) => (
-                          <span key={tag} className="pg-tag">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="pg-transaction-actions">
-                      <Link to={`/transactions/${txn._id}`} className="pg-outline-button">
-                        View
-                      </Link>
-                    </div>
-                  </li>
-                ))}
+          ) : (
+            <div className="pg-overview-chart">
+              <div className="pg-analytics-bars">
+                <div className="pg-analytics-bar-wrap">
+                  <span className="pg-analytics-label">Trades Today</span>
+                  <div className="pg-analytics-track">
+                    <div
+                      className="pg-analytics-bar pg-analytics-bar-trades"
+                      style={{
+                        width: `${Math.min(100, (tradesToday / Math.max(1, tradesMonth)) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="pg-analytics-value">{tradesToday}</span>
+                </div>
 
-                {topHighRisk.length === 0 && (
-                  <li className="pg-empty-state">
-                    No high-risk transactions for the current filters.
-                  </li>
-                )}
-              </ul>
-            )}
-          </div>
+                <div className="pg-analytics-bar-wrap">
+                  <span className="pg-analytics-label">Anomalies Today</span>
+                  <div className="pg-analytics-track">
+                    <div
+                      className="pg-analytics-bar pg-analytics-bar-anomaly"
+                      style={{
+                        width: `${Math.min(100, (anomaliesToday / Math.max(1, tradesToday)) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="pg-analytics-value">{anomaliesToday}</span>
+                </div>
+
+                <div className="pg-analytics-bar-wrap">
+                  <span className="pg-analytics-label">High Risk Today</span>
+                  <div className="pg-analytics-track">
+                    <div
+                      className="pg-analytics-bar pg-analytics-bar-high"
+                      style={{
+                        width: `${Math.min(100, (highRiskToday / Math.max(1, tradesToday)) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="pg-analytics-value">{highRiskToday}</span>
+                </div>
+              </div>
+
+              <div className="pg-dashboard-actions">
+                <Link to="/high-risk-transactions" className="pg-outline-button">
+                  View High Risk Transactions
+                </Link>
+              </div>
+            </div>
+          )}
         </section>
       </div>
     </MainShell>
@@ -162,4 +131,3 @@ function DashboardPage() {
 }
 
 export default DashboardPage;
-

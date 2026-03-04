@@ -2,6 +2,9 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
+import TradeFlowMapPage from './pages/TradeFlowMapPage';
+import RiskAnalyticsPage from './pages/RiskAnalyticsPage';
+import HighRiskTransactionsPage from './pages/HighRiskTransactionsPage';
 import TransactionDetailPage from './pages/TransactionDetailPage';
 import CountryDetailPage from './pages/CountryDetailPage';
 import ChatbotPage from './pages/ChatbotPage';
@@ -27,6 +30,30 @@ function App() {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/trade-flow-map"
+        element={
+          <ProtectedRoute>
+            <TradeFlowMapPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/risk-analytics"
+        element={
+          <ProtectedRoute>
+            <RiskAnalyticsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/high-risk-transactions"
+        element={
+          <ProtectedRoute>
+            <HighRiskTransactionsPage />
           </ProtectedRoute>
         }
       />

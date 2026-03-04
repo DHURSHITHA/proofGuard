@@ -1,0 +1,91 @@
+.pg-risk-analytics-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pg-risk-dist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.pg-risk-bars-large {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pg-risk-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 60px;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pg-risk-row-label {
+  font-size: 0.85rem;
+}
+
+.pg-risk-row-track {
+  border-radius: 999px;
+  height: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(71, 85, 105, 0.7);
+  overflow: hidden;
+}
+
+.pg-risk-row-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.pg-risk-row-fill.pg-risk-low {
+  background: linear-gradient(90deg, #4ade80, #16a34a);
+}
+
+.pg-risk-row-fill.pg-risk-medium {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+.pg-risk-row-fill.pg-risk-high {
+  background: linear-gradient(90deg, #f87171, #ef4444);
+}
+
+.pg-risk-row-value {
+  text-align: right;
+  font-size: 0.84rem;
+}
+
+.pg-risk-pie-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pg-risk-pie {
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 255, 197, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 1200px) {
+  .pg-risk-dist-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pg-risk-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .pg-risk-row-value {
+    text-align: left;
+  }
+}
