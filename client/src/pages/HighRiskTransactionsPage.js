@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Chip } from '@mui/material';
 import { Link } from 'react-router-dom';
 import MainShell from '../components/layout/MainShell';
 import api from '../utils/api';
@@ -68,6 +69,23 @@ function HighRiskTransactionsPage() {
             <div className="pg-risk-card-grid">
               {transactions.map((txn) => (
                 <article key={txn._id} className="pg-risk-card">
+                  <Chip
+                    label={txn.category || 'Uncategorized'}
+                    size="small"
+                    sx={{
+                      position: 'absolute',
+                      top: 12,
+                      right: 12,
+                      borderRadius: '20px',
+                      px: 0.8,
+                      py: 0.2,
+                      height: 'auto',
+                      fontSize: '12px',
+                      fontWeight: 500,
+                      color: '#ffffff',
+                      backgroundColor: '#16a34a',
+                    }}
+                  />
                   <div className="pg-risk-card-row">
                     <span className={`pg-risk-pill ${riskClass(txn.riskScore)}`}>
                       {Math.round(txn.riskScore)}/100

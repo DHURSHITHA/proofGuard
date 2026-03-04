@@ -87,6 +87,7 @@ async function getOverview(req, res, next) {
             $project: {
               _id: 1,
               date: 1,
+              amount: 1,
               riskScore: 1,
               tags: 1,
               route: 1,

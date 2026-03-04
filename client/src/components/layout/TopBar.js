@@ -2,12 +2,6 @@ import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../state/AuthContext';
 
-const MODES = [
-  { id: 'Banking', label: 'Banking' },
-  { id: 'Customs', label: 'Customs' },
-  { id: 'Corporate', label: 'Corporate' },
-];
-
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/trade-flow-map', label: 'Trade Flow Map' },
@@ -16,14 +10,9 @@ const NAV_ITEMS = [
 ];
 
 function TopBar({ onSearch }) {
-  const { user, logout, switchMode } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const handleModeChange = async (mode) => {
-    await switchMode(mode);
-    setIsMenuOpen(false);
-  };
 
   const handleLogout = () => {
     setIsMenuOpen(false);
@@ -51,20 +40,6 @@ function TopBar({ onSearch }) {
               </NavLink>
             ))}
           </nav>
-          <div className="pg-mode-switch">
-            {MODES.map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => handleModeChange(mode.id)}
-                className={`pg-pill-button ${
-                  user?.mode === mode.id ? 'pg-pill-button-active' : ''
-                }`}
-              >
-                {mode.label}
-              </button>
-            ))}
-          </div>
         </div>
         <div className="pg-topbar-center">
           <input
@@ -125,20 +100,6 @@ function TopBar({ onSearch }) {
               </NavLink>
             ))}
           </nav>
-          <div className="pg-mobile-mode-switch">
-            {MODES.map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => handleModeChange(mode.id)}
-                className={`pg-pill-button ${
-                  user?.mode === mode.id ? 'pg-pill-button-active' : ''
-                }`}
-              >
-                {mode.label}
-              </button>
-            ))}
-          </div>
         </div>
       )}
     </>
