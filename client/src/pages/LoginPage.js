@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../state/AuthContext';
+import ProofGuardLogo from '../components/branding/ProofGuardLogo';
+import LoginSecurityIllustration from '../components/illustrations/LoginSecurityIllustration';
 import '../styles/login.css';
 
 function LoginPage() {
@@ -36,10 +38,8 @@ function LoginPage() {
     <div className="pg-login-root">
       <div className="pg-login-grid">
         <div className="pg-login-brand">
-          <div className="pg-logo-large">
-            <span className="pg-logo-accent">Proof</span>
-            <span>Guard</span>
-          </div>
+          <LoginSecurityIllustration />
+          <ProofGuardLogo className="pg-logo-large" />
           <p className="pg-login-tagline">
             Trade fraud intelligence for banking, customs and corporate teams.
           </p>

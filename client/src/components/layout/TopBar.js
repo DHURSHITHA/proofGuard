@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../state/AuthContext';
+import ProofGuardLogo from '../branding/ProofGuardLogo';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard' },
@@ -23,10 +24,14 @@ function TopBar({ onSearch }) {
     <>
       <header className="pg-topbar">
         <div className="pg-topbar-left">
-          <div className="pg-logo" onClick={() => navigate('/dashboard')} aria-hidden="true">
-            <span className="pg-logo-accent">Proof</span>
-            <span>Guard</span>
-          </div>
+          <button
+            type="button"
+            className="pg-logo pg-logo-button"
+            onClick={() => navigate('/dashboard')}
+            aria-label="Go to dashboard"
+          >
+            <ProofGuardLogo />
+          </button>
           <nav className="pg-nav-links" aria-label="Primary">
             {NAV_ITEMS.map((item) => (
               <NavLink
