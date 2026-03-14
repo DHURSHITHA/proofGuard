@@ -2,6 +2,13 @@ const { Transaction } = require('../models/Transaction');
 const { Customer } = require('../models/Customer');
 const { Product } = require('../models/Product');
 const { scoreTransactionDraft } = require('../services/riskScoringService');
+const { analyzeUploadedTransactionDocument } = require('../services/aiExplainableInsightsService');
+const { storeSessionAttachment } = require('../utils/attachmentStorage');
+const {
+  getTransactionSession,
+  setTransactionSession,
+  clearTransactionSession,
+} = require('../services/transactionAnalysisSessionService');
 
 function toDate(value) {
   const d = new Date(value);
@@ -20,7 +27,12 @@ async function getById(req, res, next) {
       return res.status(404).json({ message: 'Transaction not found' });
     }
 
-    return res.json({ transaction });
+    return res.json({
+      transaction: {
+        ...transaction.toObject(),
+        aiInsights: [],
+      },
+    });
   } catch (err) {
     return next(err);
   }
@@ -107,9 +119,90 @@ async function rescoreTransaction(req, res, next) {
   }
 }
 
+async function uploadAttachment(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { fileName, mimeType, contentBase64 } = req.body;
+
+    if (!fileName || !mimeType || !contentBase64) {
+      return res.status(400).json({
+        message: 'fileName, mimeType, and contentBase64 are required.',
+      });
+    }
+
+    const transaction = await Transaction.findById(id)
+      .populate('customer')
+      .populate('product');
+    if (!transaction) {
+      return res.status(404).json({ message: 'Transaction not found' });
+    }
+
+    clearTransactionSession(req.user.id, transaction._id);
+
+    let attachment;
+    try {
+      attachment = storeSessionAttachment({
+        userId: req.user.id,
+        transactionId: transaction._id,
+        fileName,
+        mimeType,
+        contentBase64,
+      });
+    } catch (err) {
+      return res.status(400).json({ message: err.message });
+    }
+
+    const insight = await analyzeUploadedTransactionDocument({
+      transaction,
+      uploadedFileName: attachment.originalName,
+      mimeType: attachment.mimeType,
+      contentBuffer: attachment.buffer,
+    });
+
+    setTransactionSession(req.user.id, transaction._id, {
+      ...insight,
+      tempFilePath: attachment.filePath,
+    });
+
+    return res.status(201).json({
+      uploadedFileName: attachment.originalName,
+      aiPrediction: insight.aiPrediction,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function getAIInsights(req, res, next) {
+  try {
+    const { id } = req.params;
+    const transaction = await Transaction.findById(id);
+    if (!transaction) {
+      return res.status(404).json({ message: 'Transaction not found' });
+    }
+
+    const latestInsight = getTransactionSession(req.user.id, transaction._id);
+    return res.json({
+      insight: latestInsight
+        ? {
+            transactionId: transaction._id,
+            uploadedFileName: latestInsight.uploadedFileName,
+            riskReasons: latestInsight.riskReasons || [],
+            aiPrediction: latestInsight.aiPrediction || null,
+            createdAt: latestInsight.createdAt,
+          }
+        : null,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
 module.exports = {
   getById,
   createTransaction,
   rescoreTransaction,
+  uploadAttachment,
+  getAIInsights,
 };
 

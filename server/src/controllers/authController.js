@@ -1,5 +1,6 @@
 const { User, MODES } = require('../models/User');
 const { signToken } = require('../utils/jwtUtils');
+const { clearUserSessions } = require('../services/transactionAnalysisSessionService');
 
 async function login(req, res, next) {
   try {
@@ -80,9 +81,19 @@ async function switchMode(req, res, next) {
   }
 }
 
+async function logout(req, res, next) {
+  try {
+    clearUserSessions(req.user.id);
+    return res.json({ ok: true });
+  } catch (err) {
+    return next(err);
+  }
+}
+
 module.exports = {
   login,
   getProfile,
   switchMode,
+  logout,
 };
 

@@ -3,14 +3,33 @@ const { Transaction } = require('../models/Transaction');
 
 async function createFeedback(req, res, next) {
   try {
-    const { transactionId, decision, analystNotes } = req.body;
+    const {
+      transactionId,
+      decision,
+      analystNotes,
+      aiPrediction,
+      overrideReason,
+    } = req.body;
 
     if (!transactionId || !decision) {
       return res.status(400).json({ message: 'transactionId and decision are required' });
     }
 
-    if (!['True Fraud', 'False Alarm'].includes(decision)) {
+    const normalizedDecision = decision === 'True Fraud' ? 'True Alarm' : decision;
+    if (!['True Alarm', 'False Alarm'].includes(normalizedDecision)) {
       return res.status(400).json({ message: 'Invalid decision' });
+    }
+
+    const normalizedPrediction = aiPrediction ? String(aiPrediction) : null;
+    const isOverride =
+      normalizedPrediction &&
+      ['True Alarm', 'False Alarm'].includes(normalizedPrediction) &&
+      normalizedPrediction !== normalizedDecision;
+
+    if (isOverride && !String(overrideReason || '').trim()) {
+      return res.status(400).json({
+        message: 'Override reason is required when the analyst decision differs from the AI prediction.',
+      });
     }
 
     const txn = await Transaction.findById(transactionId);
@@ -20,7 +39,9 @@ async function createFeedback(req, res, next) {
 
     const item = await Feedback.create({
       transaction: txn._id,
-      decision,
+      decision: normalizedDecision,
+      aiPrediction: normalizedPrediction,
+      overrideReason: isOverride ? String(overrideReason).slice(0, 2000) : '',
       analystNotes: analystNotes ? String(analystNotes).slice(0, 2000) : '',
       createdBy: req.user?.id,
     });
@@ -39,24 +60,28 @@ async function listFeedback(req, res, next) {
       .populate('createdBy', 'username')
       .populate('transaction', '_id');
 
-    const trueFraudCount = items.filter((i) => i.decision === 'True Fraud').length;
-    const falseAlarmCount = items.filter((i) => i.decision === 'False Alarm').length;
-    const denom = trueFraudCount + falseAlarmCount || 1;
-    const estimatedPrecision = Math.round((trueFraudCount / denom) * 100);
+    const trueAlarmCount = items.filter(
+      (item) => item.decision === 'True Fraud' || item.decision === 'True Alarm'
+    ).length;
+    const falseAlarmCount = items.filter((item) => item.decision === 'False Alarm').length;
+    const denom = trueAlarmCount + falseAlarmCount || 1;
+    const estimatedPrecision = Math.round((trueAlarmCount / denom) * 100);
 
     return res.json({
       summary: {
-        trueFraudCount,
+        trueFraudCount: trueAlarmCount,
         falseAlarmCount,
         estimatedPrecision,
       },
-      items: items.map((i) => ({
-        _id: i._id,
-        transactionShortId: i.transaction?._id?.toString().slice(-6) || '—',
-        decision: i.decision,
-        analystNotes: i.analystNotes || '',
-        analystName: i.createdBy?.username || 'System',
-        createdAt: i.createdAt,
+      items: items.map((item) => ({
+        _id: item._id,
+        transactionShortId: item.transaction?._id?.toString().slice(-6) || '--',
+        decision: item.decision,
+        aiPrediction: item.aiPrediction || '',
+        overrideReason: item.overrideReason || '',
+        analystNotes: item.analystNotes || '',
+        analystName: item.createdBy?.username || 'System',
+        createdAt: item.createdAt,
       })),
     });
   } catch (err) {
@@ -68,4 +93,3 @@ module.exports = {
   createFeedback,
   listFeedback,
 };
-

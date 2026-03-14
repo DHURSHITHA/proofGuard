@@ -5,12 +5,14 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const cookieParser = require('cookie-parser');
+const path = require('path');
 
 const connectDb = require('./config/db');
 const { notFoundHandler } = require('./middleware/notFound');
 const { errorHandler } = require('./middleware/errorHandler');
 const { auditLogger } = require('./middleware/auditLogger');
 const { sanitizeRequest } = require('./middleware/sanitize');
+const { uploadRoot } = require('./utils/attachmentStorage');
 
 const authRoutes = require('./routes/authRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
@@ -33,6 +35,7 @@ app.use(
 app.use(express.json({ limit: '10mb' }));
 app.use(cookieParser());
 app.use(sanitizeRequest);
+app.use('/uploads', express.static(path.resolve(uploadRoot, '..')));
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,

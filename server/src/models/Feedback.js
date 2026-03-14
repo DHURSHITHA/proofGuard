@@ -9,9 +9,15 @@ const feedbackSchema = new mongoose.Schema(
     },
     decision: {
       type: String,
-      enum: ['True Fraud', 'False Alarm'],
+      enum: ['True Alarm', 'False Alarm', 'True Fraud'],
       required: true,
     },
+    aiPrediction: {
+      type: String,
+      enum: ['True Alarm', 'False Alarm', null],
+      default: null,
+    },
+    overrideReason: { type: String },
     analystNotes: { type: String },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,

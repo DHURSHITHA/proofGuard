@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../state/AuthContext';
 import ProofGuardLogo from '../branding/ProofGuardLogo';
+import api from '../../utils/api';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard' },
@@ -10,14 +11,56 @@ const NAV_ITEMS = [
   { to: '/high-risk-transactions', label: 'High Risk Transactions' },
 ];
 
-function TopBar({ onSearch }) {
+function formatTimestamp(value) {
+  if (!value) return 'Just now';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Just now';
+
+  const diffMs = Date.now() - date.getTime();
+  if (diffMs < 60 * 1000) return 'Just now';
+
+  return date.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+function TopBar({ onSearch, onDashboardUpdate }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [notification, setNotification] = useState(null);
+  const [loadingNotification, setLoadingNotification] = useState(false);
 
   const handleLogout = () => {
     setIsMenuOpen(false);
+    setIsNotificationsOpen(false);
+    setNotification(null);
     logout();
+  };
+
+  const handleNotificationClick = async () => {
+    setIsNotificationsOpen((open) => !open);
+    if (isNotificationsOpen || loadingNotification) return;
+
+    setLoadingNotification(true);
+    try {
+      const res = await api.post('/api/dashboard/latest-alert');
+      setNotification(res.data.latestAlert || null);
+      onDashboardUpdate?.({
+        summary: res.data.summary || null,
+        topHighRisk: res.data.topHighRisk || [],
+      });
+    } finally {
+      setLoadingNotification(false);
+    }
+  };
+
+  const openNotificationTransaction = () => {
+    if (!notification?.mongoId) return;
+    setIsNotificationsOpen(false);
+    navigate(`/transactions/${notification.mongoId}`);
   };
 
   return (
@@ -55,14 +98,83 @@ function TopBar({ onSearch }) {
           />
         </div>
         <div className="pg-topbar-right">
-          <button
-            type="button"
-            className="pg-notification-badge"
-            title="New flagged anomalies"
-          >
-            &#128276;
-            <span className="pg-notification-dot" />
-          </button>
+          <div className="pg-notification-wrap">
+            <button
+              type="button"
+              className="pg-notification-badge"
+              title="New flagged anomalies"
+              onClick={handleNotificationClick}
+            >
+              &#128276;
+              <span className="pg-notification-dot" />
+            </button>
+            {isNotificationsOpen && (
+              <div className="pg-notification-dropdown">
+                {loadingNotification && (
+                  <div className="pg-notification-loading">Loading latest transaction alert...</div>
+                )}
+                {!loadingNotification && notification && (
+                  <button
+                    type="button"
+                    className="pg-notification-card"
+                    onClick={openNotificationTransaction}
+                  >
+                    <div className="pg-notification-title-row">
+                      <strong>{notification.title}</strong>
+                      <span className="pg-risk-pill pg-risk-high">
+                        Risk Score:
+                        {' '}
+                        {notification.riskScore}%
+                      </span>
+                    </div>
+                    <div className="pg-notification-text">{notification.message}</div>
+                    <div className="pg-notification-text">
+                      Transaction ID:
+                      {' '}
+                      {notification.transactionId}
+                    </div>
+                    <div className="pg-notification-text">
+                      Exporter:
+                      {' '}
+                      {notification.exporter}
+                    </div>
+                    <div className="pg-notification-text">
+                      Importer:
+                      {' '}
+                      {notification.importer}
+                    </div>
+                    <div className="pg-notification-text">
+                      Origin:
+                      {' '}
+                      {notification.origin}
+                    </div>
+                    <div className="pg-notification-text">
+                      Destination:
+                      {' '}
+                      {notification.destination}
+                    </div>
+                    <div className="pg-notification-text">
+                      Risk Level:
+                      {' '}
+                      {notification.riskLevel}
+                    </div>
+                    <div className="pg-notification-meta">
+                      {notification.transactionId}
+                      {' '}
+                      |
+                      {' '}
+                      Risk Score:
+                      {' '}
+                      {notification.riskScore}%
+                    </div>
+                    <div className="pg-notification-time">
+                      {formatTimestamp(notification.timestamp)}
+                    </div>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
           <div className="pg-user-pill">
             <div className="pg-user-avatar">
               {user?.username?.slice(0, 2).toUpperCase()}
@@ -112,4 +224,3 @@ function TopBar({ onSearch }) {
 }
 
 export default TopBar;
-

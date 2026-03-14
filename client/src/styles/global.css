@@ -193,6 +193,10 @@ select {
   gap: 0.75rem;
 }
 
+.pg-notification-wrap {
+  position: relative;
+}
+
 .pg-assistant-wrap {
   position: fixed;
   right: 1.1rem;
@@ -412,6 +416,52 @@ select {
   border-radius: 999px;
   background: #0eff9c;
   box-shadow: 0 0 12px rgba(0, 255, 157, 0.8);
+}
+
+.pg-notification-dropdown {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  right: 0;
+  width: min(360px, calc(100vw - 2rem));
+  padding: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 255, 197, 0.22);
+  background: radial-gradient(circle at top left, #021a14 0, #020617 55%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  z-index: 40;
+}
+
+.pg-notification-card {
+  width: 100%;
+  border: 1px solid rgba(248, 113, 113, 0.24);
+  border-radius: 0.95rem;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  text-align: left;
+  padding: 0.85rem 0.9rem;
+  cursor: pointer;
+}
+
+.pg-notification-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+
+.pg-notification-text {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(226, 232, 240, 0.95);
+}
+
+.pg-notification-meta,
+.pg-notification-time,
+.pg-notification-loading {
+  margin-top: 0.65rem;
+  font-size: 0.77rem;
+  color: rgba(148, 163, 184, 0.92);
 }
 
 .pg-user-pill {

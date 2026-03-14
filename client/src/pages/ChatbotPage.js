@@ -40,14 +40,14 @@ function ChatbotPage() {
         <section className="pg-panel">
           <h1>Investigations Copilot</h1>
           <p className="pg-panel-subtitle">
-            Ask questions like &quot;Show anomalies for steel imports in India&quot; or paste
-            evidence from your investigation.
+            Ask about a transaction, fraud pattern, or shipment and the chatbot will answer
+            using stored transaction records, analyst evidence, reports, and attached proof data.
           </p>
 
           <div className="pg-chat-window">
             {messages.length === 0 && (
               <div className="pg-empty-state">
-                Start the conversation to get AI-guided trade risk insights.
+                Ask why a transaction is suspicious to retrieve stored fraud evidence and proof.
               </div>
             )}
             {messages.map((m, idx) => (
@@ -74,7 +74,7 @@ function ChatbotPage() {
             <textarea
               className="pg-input pg-textarea"
               rows={3}
-              placeholder="Describe your doubt or paste shipment details..."
+              placeholder="Example: Why is transaction #123abc suspicious?"
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />

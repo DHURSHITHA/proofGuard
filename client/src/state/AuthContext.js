@@ -44,10 +44,27 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const logout = () => {
-    setToken(null);
-    setUser(null);
-    navigate('/login');
+  const logout = async () => {
+    try {
+      if (token) {
+        await api.post(
+          '/api/auth/logout',
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+      }
+    } catch (err) {
+      // Ignore logout API failures and clear local auth state regardless.
+    } finally {
+      sessionStorage.removeItem('proofguard_last_uploaded_file');
+      setToken(null);
+      setUser(null);
+      navigate('/login');
+    }
   };
 
   const switchMode = async (mode) => {

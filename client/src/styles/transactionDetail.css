@@ -106,6 +106,93 @@
   margin-top: 0.7rem;
 }
 
+.pg-action-row-left {
+  justify-content: flex-start;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.pg-analyst-grid {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.pg-upload-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pg-upload-input {
+  display: none;
+}
+
+.pg-upload-button {
+  display: inline-flex;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.pg-uploaded-file {
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 0.88rem;
+}
+
+.pg-insights-card {
+  margin-top: 0.4rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(248, 113, 113, 0.22);
+}
+
+.pg-ai-prediction-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.pg-ai-prediction-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.pg-ai-prediction-badge {
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pg-insights-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.pg-insight-item {
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(127, 29, 29, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: rgba(248, 250, 252, 0.96);
+  line-height: 1.45;
+}
+
+.pg-override-host {
+  margin-top: 0.9rem;
+}
+
 @media (max-width: 960px) {
   .pg-txn-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -117,6 +204,10 @@
 
   .pg-txn-score {
     align-items: flex-start;
+  }
+
+  .pg-analyst-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

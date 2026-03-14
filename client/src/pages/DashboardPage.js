@@ -101,6 +101,15 @@ function DashboardPage() {
     };
   }, [search]);
 
+  const handleDashboardUpdate = (payload) => {
+    if (payload?.summary) {
+      setSummary(payload.summary);
+    }
+    if (Array.isArray(payload?.topHighRisk)) {
+      setRecentHighRisk(payload.topHighRisk.slice(0, 5));
+    }
+  };
+
   const totalTradesToday = summary?.totalTradesToday ?? 0;
   const anomaliesToday = summary?.anomaliesToday ?? 0;
   const highRiskToday = summary?.highRiskToday ?? 0;
@@ -145,7 +154,7 @@ function DashboardPage() {
   const displayRows = recentHighRisk.slice(0, 5);
 
   return (
-    <MainShell onSearch={setSearch}>
+    <MainShell onSearch={setSearch} onDashboardUpdate={handleDashboardUpdate}>
       <Stack spacing={2}>
         {error && <Alert severity="error">{error}</Alert>}
 
@@ -364,10 +373,10 @@ function DashboardPage() {
                             {formatTxnTime(row.date)}
                           </TableCell>
                           <TableCell sx={{ color: '#e2e8f0', borderColor: 'rgba(148,163,184,0.15)' }}>
-                            {row.customerName || '--'}
+                            {row.exporterName || row.customerName || '--'}
                           </TableCell>
                           <TableCell sx={{ color: '#e2e8f0', borderColor: 'rgba(148,163,184,0.15)' }}>
-                            {row.route?.destination || '--'}
+                            {row.importerName || row.route?.destination || '--'}
                           </TableCell>
                           <TableCell sx={{ color: '#e2e8f0', borderColor: 'rgba(148,163,184,0.15)' }}>
                             {formatAmount(row.amount)}
